@@ -209,7 +209,7 @@ if *dev {
 mux.Handle("/", static)
 ```
 
-HTML changes reload the page; CSS/JS/image changes reload too. Go changes still require a rebuild — do not add `air` or any watcher.
+HTML changes reload the page; CSS/JS/image changes reload too. Go changes still require a rebuild — do not add a watcher to the project. `air` is fine as a personal local tool (exclude `web/` so it does not fight the SSE reload), but never a dependency, build step, or deploy requirement.
 
 ## Build and deploy
 
@@ -233,5 +233,6 @@ HTML changes reload the page; CSS/JS/image changes reload too. Go changes still 
 - One build, one deploy. No separate frontend pipeline.
 - Go stdlib before any dependency; no unapproved framework or tool.
 - Keep the folder structure above; no dumping everything in `main.go`.
+- Dev mode stays off by default and bound to localhost; it never runs in production.
 - Do what is asked, no unrelated refactors.
 - Never claim to have built, tested, or verified something you did not run.
